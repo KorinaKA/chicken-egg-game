@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egg Catcher 🐔</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" style="display:none;">
+      <div class="hud-item">Score: <span id="scoreDisplay">0</span></div>
+      <div class="hud-item" id="livesDisplay">❤️❤️❤️</div>
+      <div class="hud-item">Level: <span id="levelDisplay">1</span></div>
+      <div id="progressBarContainer" title="Eggs to next level">
+        <div id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen">
+      <h1>🐔 Egg Catcher</h1>
+      <p class="subtitle">Catch the eggs, dodge the balls!</p>
+
+      <div id="photoUploadArea">
+        <label for="photoInput">📷 Upload Your Photo</label>
+        <input type="file" id="photoInput" accept="image/*">
+        <img id="photoPreview" alt="Your photo preview">
+      </div>
+
+      <div class="instructions">
+        <div class="instr-row"><span>← →</span><span>Arrow keys or mouse to move</span></div>
+        <div class="instr-row"><span>🥚</span><span>Catch eggs: +10 pts</span></div>
+        <div class="instr-row"><span>💥</span><span>Drop an egg: -1 life</span></div>
+        <div class="instr-row"><span>⚽🏀🎳</span><span>Catch balls: -1 life (starts level 3)</span></div>
+      </div>
+
+      <button id="startBtn">START GAME</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen" style="display:none;">
+      <h1>Game Over</h1>
+      <div class="final-stats">
+        <p>Score: <strong id="finalScore">0</strong></p>
+        <p>Level Reached: <strong id="finalLevel">1</strong></p>
+        <p>Eggs Caught: <strong id="finalEggs">0</strong></p>
+      </div>
+      <button id="restartBtn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
